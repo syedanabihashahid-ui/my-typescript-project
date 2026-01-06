@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>Task Tracker</h1>
+  
+  <div class="input-group">
+    <input 
+      [(ngModel)]="newTask" 
+      placeholder="What needs to be done?" 
+      (keyup.enter)="addTask()">
+    <button (click)="addTask()">Add</button>
+  </div>
+
+  <ul>
+    @for (task of tasks; track $index) {
+      <li>
+        {{ task }}
+        <button class="delete-btn" (click)="removeTask($index)">✕</button>
+      </li>
+    } @empty {
+      <p>No tasks yet. Take a nap!</p>
+    }
+  </ul>
+</div>
